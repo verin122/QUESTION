@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Do You Like Me?</title>
+  <style>
+    body {
+      display: flex;
+      height: 100vh;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
+      background: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      text-align: center;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .yes-btn {
+      background: #4CAF50;
+      color: white;
+    }
+    .yes-btn:active {
+      transform: scale(1.1);
+    }
+    .no-btn {
+      background: #e74c3c;
+      color: white;
+    }
+    .no-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Do you like me?</h1>
+    <div class="buttons">
+      <button class="yes-btn" id="yesBtn">Yes</button>
+      <button class="no-btn" disabled>No</button>
+    </div>
+    <div class="message" id="message">I knew it!</div>
+  </div>
+
+  <script>
+    document.getElementById('yesBtn').addEventListener('click', function() {
+      const msg = document.getElementById('message');
+      msg.classList.add('show');
+    });
+  </script>
+</body>
+</html>
